@@ -1,0 +1,60 @@
+{
+  "model_version": "step2_focal_sampler_v2",
+  "model_arch": "EfficientNet-B0 (5-Fold Logit Ensemble)",
+  "training_recipe": "Multi-Class Focal Loss (gamma=2.0, label_smoothing=0.05) + WeightedRandomSampler",
+  "classes": [
+    "Bacterial",
+    "Downy_mildew_on_lettuce",
+    "Powdery_mildew_on_lettuce",
+    "healthy"
+  ],
+  "temperature": 1.3915707674720972,
+  "crop_config": {
+    "CROP_PATCH_PX": 8,
+    "CROP_CORNER_STD_MAX": 5.0,
+    "CROP_ACHROMATIC_MAX": 12.0,
+    "CROP_DARK_MAX": 55.0,
+    "CROP_BG_TOL": 18,
+    "CROP_MIN_KEEP_FRAC": 0.12
+  },
+  "binary_decision_rule": "argmax != healthy",
+  "diffuse_uncertainty_p_diseased_threshold": 0.5,
+  "secondary_diff_threshold": 0.25,
+  "n_unique_plant_groups": 151,
+  "ece_before_oof": 0.1395,
+  "ece_after_nested_oof": 0.0492,
+  "binary_roc_auc": 0.977,
+  "binary_sensitivity_pct": 95.4,
+  "binary_specificity_pct": 92.9,
+  "binary_accuracy_pct": 94.7,
+  "top1_group_macro_recall": 0.642,
+  "top1_group_macro_f1": 0.645,
+  "top1_group_accuracy_pct": 66.2,
+  "top2_group_macro_recall": 0.89,
+  "secondary_diff_audit": {
+    "active_threshold": 0.25,
+    "flagged_of_diseased_preds": "37/107 (34.6%)",
+    "top1_error_rate_in_flagged_pct": 56.8,
+    "errors_rescued": "17/21 (81%)",
+    "guided_3disease_recall_pct": 70.1,
+    "guided_per_disease_recall_pct": {
+      "Bacterial": 58.6,
+      "Downy_mildew_on_lettuce": 83.3,
+      "Powdery_mildew_on_lettuce": 68.4
+    },
+    "alt_20pct_reference": {
+      "threshold": 0.2,
+      "flagged_of_diseased_preds": "56/107 (52.3%)",
+      "errors_rescued": "21/29 (72%)",
+      "guided_3disease_recall_pct": 73.9
+    }
+  },
+  "external_ashishjstar_audit": {
+    "n_unseen_deduplicated": 1120,
+    "binary_roc_auc": 0.952,
+    "disease_sensitivity_pct": 94.1,
+    "healthy_recall_pct": 66.3,
+    "healthy_to_powdery_glare_fp_pct": 30.7,
+    "baseline_glare_fp_pct": 52.2
+  }
+}

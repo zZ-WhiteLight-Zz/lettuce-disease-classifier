@@ -1,0 +1,7 @@
+# CPU-only PyTorch wheels keep cloud builds (Streamlit Community Cloud / HF Spaces) fast and lightweight.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2.0
+torchvision>=0.17.0
+streamlit>=1.48.0
+pillow>=10.0.0
+numpy>=1.26.0

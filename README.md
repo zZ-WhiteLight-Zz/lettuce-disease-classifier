@@ -65,7 +65,7 @@ All inference logic lives in `inference.py` (with zero Streamlit dependency) and
 
 ## Local Setup & Testing
 
-`ensemble_5fold_efficientnet_b0.pt` is `77.9 MiB` (`< 100 MB`), so it is tracked directly in Git—teammates can clone and run with no Git LFS setup required. `requirements.txt` uses `--extra-index-url https://download.pytorch.org/whl/cpu` to install lightweight CPU-only PyTorch wheels automatically (avoiding multi-GB CUDA downloads).
+`ensemble_5fold_efficientnet_b0.pt` is `77.9 MiB` (`< 100 MB`), so it is tracked directly in Git—teammates can clone and run with no Git LFS setup required. `requirements.txt` uses `--extra-index-url https://download.pytorch.org/whl/cpu` with platform-scoped `+cpu` pins on Linux x86_64 (Python 3.11–3.13, e.g. Streamlit Community Cloud / HF Spaces) so cloud builds never pull multi-GB CUDA wheels, while keeping flexible cross-platform fallbacks for Windows, macOS (where native wheels do not use `+cpu` suffixes), and other Python minors. Requires `streamlit>=1.49.0` (for `st.image(..., width="stretch")`).
 
 ```bash
 git clone https://github.com/zZ-WhiteLight-Zz/lettuce-disease-classifier.git
@@ -82,7 +82,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-> **macOS (Apple Silicon) / alternative CPU install note:** If `pip install -r requirements.txt` ever falls back to a CUDA wheel on your platform, install PyTorch CPU explicitly first with `pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu` and then `pip install streamlit pillow numpy`.
+> **Alternative manual CPU-only install (Linux / Windows):** If you are on a different Linux Python minor (e.g. Python 3.10 or 3.14) and want to guarantee CPU-only wheels explicitly, install PyTorch from the CPU index first: `pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu` followed by `pip install "streamlit>=1.49.0" pillow numpy`. On macOS, standard `pip install -r requirements.txt` installs native CPU/MPS wheels directly.
 
 The prototype runs locally at `http://localhost:8501`.
 
